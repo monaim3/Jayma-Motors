@@ -27,6 +27,8 @@ class ResetPasswordRequest extends FormRequest
             'token' => ['required', 'string'],
             'email' => ['required', 'string', 'email', 'max:191'],
             'password' => ['required', 'string', 'confirmed', Password::defaults()],
+            // Link from a staff invitation (3-day "invites" broker) rather than "forgot password".
+            'invite' => ['sometimes', 'boolean'],
         ];
     }
 }

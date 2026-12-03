@@ -36,12 +36,16 @@ class PasswordController extends Controller
      */
     public function reset(ResetPasswordRequest $request): JsonResponse
     {
-        $status = Password::broker()->reset(
+        $staff = false;
+        $status = Password::broker($request->boolean('invite') ? 'invites' : null)->reset(
             $request->only('email', 'password', 'password_confirmation', 'token'),
-            function (User $user, string $password) {
+            function (User $user, string $password) use (&$staff) {
+                $staff = $user->isStaff();
                 $user->forceFill([
                     'password' => $password,
                     'remember_token' => Str::random(60),
+                    // The link came to this inbox, so the address is proven.
+                    'email_verified_at' => $user->email_verified_at ?? now(),
                 ])->save();
 
                 // Sign out everywhere: database sessions and any API tokens.
@@ -58,6 +62,10 @@ class PasswordController extends Controller
             ]);
         }
 
-        return response()->json(['message' => 'Your password has been reset. You can now log in.']);
+        // `staff` tells the website which login page to open next.
+        return response()->json([
+            'message' => 'Your password has been reset. You can now log in.',
+            'data' => ['staff' => $staff],
+        ]);
     }
 }

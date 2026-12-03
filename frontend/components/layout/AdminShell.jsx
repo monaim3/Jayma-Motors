@@ -22,7 +22,8 @@ function isActive(pathname, href) {
 export function AdminShell({ permissions = null, userSlot, children }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const allowed = (item) => permissions === null || permissions.includes(item.permission);
+  // Pages not built yet stay out of the menu (no dead links for staff).
+  const allowed = (item) => !item.soon && (permissions === null || permissions.includes(item.permission));
 
   const sidebar = (
     <nav aria-label="Admin" className="flex-1 space-y-6 overflow-y-auto px-3 py-4">

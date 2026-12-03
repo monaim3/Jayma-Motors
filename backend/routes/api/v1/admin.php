@@ -2,10 +2,12 @@
 
 use App\Enums\Permission;
 use App\Http\Controllers\Api\V1\Admin\AppointmentController;
+use App\Http\Controllers\Api\V1\Admin\AuditLogController;
 use App\Http\Controllers\Api\V1\Admin\HolidayController;
 use App\Http\Controllers\Api\V1\Admin\PageController;
 use App\Http\Controllers\Api\V1\Admin\ServiceController;
 use App\Http\Controllers\Api\V1\Admin\SettingsController;
+use App\Http\Controllers\Api\V1\Admin\UserController;
 use App\Services\Settings\SettingsSchema;
 use Illuminate\Support\Facades\Route;
 
@@ -45,4 +47,20 @@ Route::prefix('admin')
             Route::get('/pages/{page}', [PageController::class, 'show'])->name('pages.show');
             Route::patch('/pages/{page}', [PageController::class, 'update'])->name('pages.update');
         });
+
+        // Super Admin: staff accounts and roles (Step 7 §11.10).
+        Route::middleware('permission:'.Permission::UsersManage->value)->group(function () {
+            Route::get('/roles', [UserController::class, 'roles'])->name('roles.index');
+            Route::apiResource('users', UserController::class)->except('destroy')->whereNumber('user');
+            Route::post('/users/{user}/deactivate', [UserController::class, 'deactivate'])->whereNumber('user')->name('users.deactivate');
+            Route::post('/users/{user}/activate', [UserController::class, 'activate'])->whereNumber('user')->name('users.activate');
+            Route::post('/users/{user}/resend-invite', [UserController::class, 'resendInvite'])
+                ->whereNumber('user')
+                ->middleware('throttle:6,1')
+                ->name('users.resend-invite');
+        });
+
+        Route::get('/audit-logs', [AuditLogController::class, 'index'])
+            ->middleware('permission:'.Permission::AuditLogsView->value)
+            ->name('audit-logs.index');
     });

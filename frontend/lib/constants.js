@@ -70,33 +70,41 @@ export const ACCOUNT_NAV = [
 ];
 
 /** Admin sidebar groups (Step 5 §4.4). `permission` hides items the role cannot use. */
+/** `soon: true` = not built yet; hidden from the menu until it is. */
 export const ADMIN_NAV = [
   {
     label: "Operations",
     items: [
       { href: "/admin", label: "Dashboard", icon: "LayoutDashboard", permission: "dashboard.view" },
       { href: "/admin/appointments", label: "Appointments", icon: "CalendarDays", permission: "appointments.manage" },
-      { href: "/admin/enquiries", label: "Enquiries", icon: "Inbox", permission: "enquiries.manage" },
+      { href: "/admin/enquiries", soon: true, label: "Enquiries", icon: "Inbox", permission: "enquiries.manage" },
       {
         href: "/admin/service-records",
+        soon: true,
         label: "Service Records",
         icon: "Wrench",
         permission: "service-records.manage",
       },
-      { href: "/admin/customers", label: "Customers", icon: "Users", permission: "customers.manage" },
-      { href: "/admin/vehicles", label: "Vehicles", icon: "Car", permission: "vehicles.manage" },
+      { href: "/admin/customers", soon: true, label: "Customers", icon: "Users", permission: "customers.manage" },
+      { href: "/admin/vehicles", soon: true, label: "Vehicles", icon: "Car", permission: "vehicles.manage" },
     ],
   },
   {
     label: "Website",
     items: [
       { href: "/admin/services", label: "Services", icon: "Settings2", permission: "content.manage" },
-      { href: "/admin/products", label: "Products", icon: "Package", permission: "content.manage" },
-      { href: "/admin/posts", label: "Blog", icon: "Newspaper", permission: "content.manage" },
-      { href: "/admin/gallery", label: "Gallery", icon: "Images", permission: "content.manage" },
-      { href: "/admin/reviews", label: "Reviews", icon: "Star", permission: "reviews.moderate" },
-      { href: "/admin/client-logos", label: "Client Logos", icon: "BadgeCheck", permission: "content.manage" },
-      { href: "/admin/pages", label: "Pages", icon: "FileText", permission: "content.manage" },
+      { href: "/admin/products", soon: true, label: "Products", icon: "Package", permission: "content.manage" },
+      { href: "/admin/posts", soon: true, label: "Blog", icon: "Newspaper", permission: "content.manage" },
+      { href: "/admin/gallery", soon: true, label: "Gallery", icon: "Images", permission: "content.manage" },
+      { href: "/admin/reviews", soon: true, label: "Reviews", icon: "Star", permission: "reviews.moderate" },
+      {
+        href: "/admin/client-logos",
+        soon: true,
+        label: "Client Logos",
+        icon: "BadgeCheck",
+        permission: "content.manage",
+      },
+      { href: "/admin/pages", soon: true, label: "Pages", icon: "FileText", permission: "content.manage" },
     ],
   },
   {

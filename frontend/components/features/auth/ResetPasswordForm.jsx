@@ -41,6 +41,8 @@ export function ResetPasswordForm() {
   const params = new URLSearchParams(search);
   const token = params.get("token");
   const email = params.get("email");
+  // Staff invitation link (3-day link from the Super Admin) rather than "forgot password".
+  const invite = params.get("invite") === "1";
   const [linkError, setLinkError] = useState(null);
 
   const {
@@ -53,9 +55,12 @@ export function ResetPasswordForm() {
   const onSubmit = async (values) => {
     try {
       await ensureCsrfCookie();
-      await api.post("/auth/reset-password", { ...values, token, email });
-      toast.success("Password changed", { description: "You can now log in with your new password." });
-      router.replace("/login");
+      const { data } = await api.post("/auth/reset-password", { ...values, token, email, invite });
+      toast.success(invite ? "Password set" : "Password changed", {
+        description: "You can now log in with your new password.",
+      });
+      // Staff log in on the admin login page; customers on the normal one.
+      router.replace(data?.data?.staff ? "/admin/login" : "/login");
     } catch (error) {
       if (error.fieldErrors?.email || error.fieldErrors?.token) {
         setLinkError(error.fieldErrors.email ?? error.fieldErrors.token);
@@ -71,11 +76,15 @@ export function ResetPasswordForm() {
       <div role="alert" className="rounded-card border border-danger-600/30 bg-red-50 p-5 text-sm text-red-900">
         <p className="font-semibold">This link can&apos;t be used</p>
         <p className="mt-1">
-          {linkError ?? "This reset link is incomplete. Please open the link from your email again."}
+          {invite
+            ? "This invitation link has expired or was already used. Ask your Super Admin to send a new invitation."
+            : (linkError ?? "This reset link is incomplete. Please open the link from your email again.")}
         </p>
-        <Link href="/forgot-password" className="mt-3 inline-block font-semibold text-brand-600 hover:underline">
-          Request a new link
-        </Link>
+        {!invite && (
+          <Link href="/forgot-password" className="mt-3 inline-block font-semibold text-brand-600 hover:underline">
+            Request a new link
+          </Link>
+        )}
       </div>
     );
   }
@@ -84,7 +93,8 @@ export function ResetPasswordForm() {
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
       {email && (
         <p className="rounded-control bg-zinc-100 px-4 py-3 text-sm text-zinc-600">
-          Resetting the password for <strong className="text-ink-900">{email}</strong>
+          {invite ? "Setting the password for " : "Resetting the password for "}
+          <strong className="text-ink-900">{email}</strong>
         </p>
       )}
       <FormField
@@ -106,7 +116,7 @@ export function ResetPasswordForm() {
       </FormField>
       <Button type="submit" size="lg" className="w-full" loading={isSubmitting}>
         {!isSubmitting && <KeyRound aria-hidden="true" />}
-        Set new password
+        {invite ? "Set my password" : "Set new password"}
       </Button>
     </form>
   );
