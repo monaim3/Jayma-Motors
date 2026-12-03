@@ -85,8 +85,8 @@ export const ADMIN_NAV = [
         icon: "Wrench",
         permission: "service-records.manage",
       },
-      { href: "/admin/customers", soon: true, label: "Customers", icon: "Users", permission: "customers.manage" },
-      { href: "/admin/vehicles", soon: true, label: "Vehicles", icon: "Car", permission: "vehicles.manage" },
+      { href: "/admin/customers", label: "Customers", icon: "Users", permission: "customers.manage" },
+      { href: "/admin/vehicles", label: "Vehicles", icon: "Car", permission: "vehicles.manage" },
     ],
   },
   {

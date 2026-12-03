@@ -3,11 +3,13 @@
 use App\Enums\Permission;
 use App\Http\Controllers\Api\V1\Admin\AppointmentController;
 use App\Http\Controllers\Api\V1\Admin\AuditLogController;
+use App\Http\Controllers\Api\V1\Admin\CustomerController;
 use App\Http\Controllers\Api\V1\Admin\HolidayController;
 use App\Http\Controllers\Api\V1\Admin\PageController;
 use App\Http\Controllers\Api\V1\Admin\ServiceController;
 use App\Http\Controllers\Api\V1\Admin\SettingsController;
 use App\Http\Controllers\Api\V1\Admin\UserController;
+use App\Http\Controllers\Api\V1\Admin\VehicleController;
 use App\Services\Settings\SettingsSchema;
 use Illuminate\Support\Facades\Route;
 
@@ -46,6 +48,21 @@ Route::prefix('admin')
             Route::get('/pages', [PageController::class, 'index'])->name('pages.index');
             Route::get('/pages/{page}', [PageController::class, 'show'])->name('pages.show');
             Route::patch('/pages/{page}', [PageController::class, 'update'])->name('pages.update');
+        });
+
+        // Customers and vehicles (Step 7 §11.4–11.5).
+        Route::middleware('permission:'.Permission::CustomersManage->value)->group(function () {
+            Route::apiResource('customers', CustomerController::class)->except('destroy')->whereNumber('customer');
+            Route::get('/customers/{customer}/possible-matches', [CustomerController::class, 'possibleMatches'])->whereNumber('customer')->name('customers.possible-matches');
+            Route::post('/customers/{customer}/link-account', [CustomerController::class, 'linkAccount'])->whereNumber('customer')->name('customers.link-account');
+            Route::post('/customers/{customer}/deactivate', [CustomerController::class, 'deactivate'])->whereNumber('customer')->name('customers.deactivate');
+            Route::post('/customers/{customer}/activate', [CustomerController::class, 'activate'])->whereNumber('customer')->name('customers.activate');
+        });
+
+        Route::middleware('permission:'.Permission::VehiclesManage->value)->group(function () {
+            Route::apiResource('vehicles', VehicleController::class)->except('destroy')->whereNumber('vehicle');
+            // Also needs vehicles.transfer (checked in the controller).
+            Route::post('/vehicles/{vehicle}/transfer', [VehicleController::class, 'transfer'])->whereNumber('vehicle')->name('vehicles.transfer');
         });
 
         // Super Admin: staff accounts and roles (Step 7 §11.10).

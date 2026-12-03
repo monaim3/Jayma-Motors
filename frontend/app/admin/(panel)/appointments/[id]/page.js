@@ -95,10 +95,13 @@ async function AppointmentDetail({ params }) {
                 <Row icon={UserRound} label="Name">
                   {item.contact.name}
                   {item.customer && (
-                    <span className="block text-xs text-zinc-500">
-                      Customer record #{item.customer.id}
+                    <Link
+                      href={`/admin/customers/${item.customer.id}`}
+                      className="block text-xs text-brand-600 hover:underline"
+                    >
+                      Open customer record
                       {item.customer.has_account ? " · has an online account" : ""}
-                    </span>
+                    </Link>
                   )}
                 </Row>
                 <Row icon={Phone} label="Phone">

@@ -77,6 +77,37 @@ final class VehicleService
     }
 
     /**
+     * Ownership transfer (Step 3 §5, staff with vehicles.transfer): the
+     * current ownership ends, a new one starts. History stays with the car;
+     * an archived car comes back for its new owner.
+     */
+    public function transfer(Vehicle $vehicle, Customer $to, User $by, ?string $note = null): Vehicle
+    {
+        if ($vehicle->customer_id === $to->id) {
+            throw new ConflictHttpException('This customer already owns this car.');
+        }
+
+        return DB::transaction(function () use ($vehicle, $to, $by, $note) {
+            $from = $vehicle->customer_id;
+            VehicleOwnership::query()
+                ->where('vehicle_id', $vehicle->id)
+                ->whereNull('ended_at')
+                ->update(['ended_at' => now()]);
+            VehicleOwnership::create([
+                'vehicle_id' => $vehicle->id,
+                'customer_id' => $to->id,
+                'started_at' => now(),
+                'transferred_by' => $by->id,
+            ]);
+            $vehicle->update(['customer_id' => $to->id, 'archived_at' => null]);
+
+            $this->audit->log('vehicle.transferred', $vehicle, ['customer_id' => $from], ['customer_id' => $to->id], $note);
+
+            return $vehicle;
+        });
+    }
+
+    /**
      * Customer removes a car (Step 3 §5): deleted when it has no workshop
      * history, otherwise archived (hidden from them, history kept).
      *

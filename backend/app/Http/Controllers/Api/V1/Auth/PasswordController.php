@@ -7,6 +7,7 @@ use App\Http\Requests\Auth\ForgotPasswordRequest;
 use App\Http\Requests\Auth\ResetPasswordRequest;
 use App\Models\User;
 use Illuminate\Auth\Events\PasswordReset;
+use Illuminate\Auth\Events\Verified;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Password;
@@ -37,10 +38,12 @@ class PasswordController extends Controller
     public function reset(ResetPasswordRequest $request): JsonResponse
     {
         $staff = false;
+        $newlyVerified = null;
         $status = Password::broker($request->boolean('invite') ? 'invites' : null)->reset(
             $request->only('email', 'password', 'password_confirmation', 'token'),
-            function (User $user, string $password) use (&$staff) {
+            function (User $user, string $password) use (&$staff, &$newlyVerified) {
                 $staff = $user->isStaff();
+                $newlyVerified = $user->email_verified_at === null ? $user : null;
                 $user->forceFill([
                     'password' => $password,
                     'remember_token' => Str::random(60),
@@ -60,6 +63,11 @@ class PasswordController extends Controller
             throw ValidationException::withMessages([
                 'email' => 'This reset link is invalid or has expired. Please request a new one.',
             ]);
+        }
+
+        // The reset link proved the email: same follow-up as verifying it (walk-in linking).
+        if ($newlyVerified) {
+            event(new Verified($newlyVerified));
         }
 
         // `staff` tells the website which login page to open next.
