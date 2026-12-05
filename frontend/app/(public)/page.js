@@ -12,6 +12,10 @@ import { VideoShowcaseSection } from "@/components/features/home/VideoShowcaseSe
 import { WhyChooseSection } from "@/components/features/home/WhyChooseSection";
 import { getServices, getSite } from "@/lib/api/content";
 
+export const metadata = {
+  alternates: { canonical: "/" },
+};
+
 /*
  * Home page (Step 5 §6.1), built a few sections at a time.
  * Done: hero, appointment form, numbers band, services, why choose, workshop

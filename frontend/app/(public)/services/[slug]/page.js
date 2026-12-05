@@ -19,6 +19,7 @@ import { ServiceCard } from "@/components/features/services/ServiceCard";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { getService, getServices, getSite } from "@/lib/api/content";
+import { BUSINESS_ID } from "@/lib/business-schema";
 import { SITE } from "@/lib/constants";
 import { htmlToText } from "@/lib/site";
 
@@ -60,12 +61,9 @@ export default async function ServiceDetailPage({ params }) {
       description: htmlToText(service.descriptionHtml),
       serviceType: service.name,
       areaServed: { "@type": "City", name: "Dhaka" },
-      provider: {
-        "@type": "AutoRepair",
-        name: site.name,
-        telephone: [site.phone, site.hotline].filter(Boolean),
-        address: site.address,
-      },
+      url: `${SITE.url}/services/${slug}`,
+      // The full business record is on every page (public layout); point at it.
+      provider: { "@type": "AutoRepair", "@id": BUSINESS_ID, name: site.name },
     },
     service.faqs.length > 0 && {
       "@context": "https://schema.org",

@@ -3,6 +3,8 @@ import { LedBackground } from "@/components/layout/LedBackground";
 import { PublicFooter } from "@/components/layout/PublicFooter";
 import { PublicHeader } from "@/components/layout/PublicHeader";
 import { getServices, getSite } from "@/lib/api/content";
+import { businessJsonLd } from "@/lib/business-schema";
+import { jsonLdHtml } from "@/lib/json-ld";
 
 // Fine film grain (SVG noise) for the site background.
 const GRAIN =
@@ -16,6 +18,8 @@ export default async function PublicLayout({ children }) {
 
   return (
     <div className="relative isolate flex min-h-dvh flex-col bg-ink-950 text-zinc-300">
+      {/* The workshop's name, address, phone, hours and services for Google, Maps and AI assistants. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(businessJsonLd(site, menuServices))} />
       {/*
         Site background (fixed behind every public section): deep black, soft
         logo-red glows, a faint workshop grid, red LED bars that light up only

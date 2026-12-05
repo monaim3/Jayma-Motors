@@ -39,7 +39,10 @@ export const metadata = {
     siteName: SITE.name,
     locale: "en_BD",
     type: "website",
+    // Link preview on Facebook, WhatsApp and Messenger (brand end-card style).
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: `${SITE.name} — Car Service & Repair in Dhaka` }],
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport = {

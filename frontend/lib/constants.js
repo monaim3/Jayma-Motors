@@ -30,6 +30,7 @@ export const SITE = {
   // Google Business listing (place ID ChIJEbiRprPHVTcRY_mnWjW2_BA).
   googleReviewsUrl: "https://search.google.com/local/reviews?placeid=ChIJEbiRprPHVTcRY_mnWjW2_BA",
   googleWriteReviewUrl: "https://search.google.com/local/writereview?placeid=ChIJEbiRprPHVTcRY_mnWjW2_BA",
+  googlePlaceUrl: "https://www.google.com/maps/place/?q=place_id:ChIJEbiRprPHVTcRY_mnWjW2_BA",
 };
 
 /**
