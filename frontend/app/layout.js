@@ -43,6 +43,8 @@ export const metadata = {
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: `${SITE.name} — Car Service & Repair in Dhaka` }],
   },
   twitter: { card: "summary_large_image" },
+  // Search Console ownership (URL-prefix property https://jaymamotors.com/, jaymamotors@gmail.com).
+  verification: { google: "PSg09iJuM5euACcfBq3U-VUi_gHsUIkV2efAvPDN4IQ" },
 };
 
 export const viewport = {
