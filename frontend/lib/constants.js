@@ -17,7 +17,8 @@ export const SITE = {
   hotlineHref: "tel:+8801347544000",
   whatsappHref: "https://wa.me/8801711949110",
   email: "jaymamotors@gmail.com",
-  address: "441-442, Evercare Hospital Road (beside Khanas/Khudos), Vatara, Dhaka, Bangladesh",
+  // Same wording as the Google Business Profile (owner, 2026-12-05).
+  address: "441-442, Evercare Hospital Road, Vatara, Dhaka 1212, Bangladesh",
   /**
    * Workshop map position: the open plot on the south side of Kuwaiti Masjid
    * Road (beside the pond), marked by the owner on the satellite map. The

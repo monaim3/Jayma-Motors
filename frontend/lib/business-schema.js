@@ -66,6 +66,7 @@ export function businessJsonLd(site, services = []) {
         streetAddress: site.address.replace(/,?\s*Vatara.*$/i, ""),
         addressLocality: "Vatara, Dhaka",
         addressRegion: "Dhaka",
+        postalCode: "1212",
         addressCountry: "BD",
       },
       geo: { "@type": "GeoCoordinates", latitude: SITE.geo.lat, longitude: SITE.geo.lng },

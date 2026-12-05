@@ -28,7 +28,7 @@ final class SettingsSchema
             'business' => [
                 'name' => ['default' => 'Jayma Motors', 'rules' => ['required', 'string', 'max:100']],
                 'address' => [
-                    'default' => '441-442, Evercare Hospital Road (beside Khanas/Khudos), Vatara, Dhaka, Bangladesh',
+                    'default' => '441-442, Evercare Hospital Road, Vatara, Dhaka 1212, Bangladesh',
                     'rules' => ['required', 'string', 'max:255'],
                 ],
                 'phones' => [
