@@ -1,3 +1,4 @@
+import { Analytics } from "@/components/layout/Analytics";
 import { FloatingContact } from "@/components/layout/FloatingContact";
 import { LedBackground } from "@/components/layout/LedBackground";
 import { PublicFooter } from "@/components/layout/PublicFooter";
@@ -44,6 +45,7 @@ export default async function PublicLayout({ children }) {
       </main>
       <PublicFooter site={site} />
       <FloatingContact site={site} />
+      <Analytics />
     </div>
   );
 }
