@@ -30,6 +30,13 @@ const nextConfig = {
   // Pages dropped from the plan (owner, 2026-11-09): keep old/shared links working.
   async redirects() {
     return [
+      // One address for Google: www.jaymamotors.com served the same site as a duplicate.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.jaymamotors.com" }],
+        destination: "https://jaymamotors.com/:path*",
+        permanent: true,
+      },
       { source: "/why-us", destination: "/about", permanent: true },
       // Temporary: points to /products (Shell Helix category) once that page exists.
       { source: "/shell-helix", destination: "/#shell-helix", permanent: false },
