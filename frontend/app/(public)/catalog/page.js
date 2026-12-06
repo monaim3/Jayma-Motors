@@ -1,5 +1,4 @@
 import { Download, Phone } from "lucide-react";
-import Image from "next/image";
 import { PageHero } from "@/components/layout/PageHero";
 import { buttonClasses } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -7,7 +6,10 @@ import { SITE } from "@/lib/constants";
 
 const PDF = "/catalog/jayma-motors-catalog.pdf";
 
-/** The 14 catalog pages, rendered from the PDF (public/catalog/pages, 1400×1982 WebP). */
+/** "/catalog/pages/page-04" — each page exists as -1200.webp and -2400.webp (2400×3397). */
+const pageSrc = (index) => `/catalog/pages/page-${String(index + 1).padStart(2, "0")}`;
+
+/** The 14 catalog pages, rendered from the PDF with PyMuPDF. */
 const PAGES = [
   "Cover: Jayma Motors workshop catalog, edition 2026",
   "Welcome to Jayma Motors: 60,000 sq ft, 80+ technicians, one roof",
@@ -30,7 +32,7 @@ export const metadata = {
   description:
     "Jayma Motors workshop catalog 2026: our 60,000 sq ft workshop in Vatara, Dhaka, 80+ technicians, services, equipment, authorized dealers and clients.",
   alternates: { canonical: "/catalog" },
-  openGraph: { images: [{ url: "/catalog/pages/page-01.webp", width: 1400, height: 1982 }] },
+  openGraph: { images: [{ url: "/catalog/pages/page-01-1200.webp", width: 1200, height: 1699 }] },
 };
 
 /**
@@ -69,13 +71,22 @@ export default function CatalogPage() {
           <ol className="mx-auto flex max-w-3xl flex-col gap-4 sm:gap-6">
             {PAGES.map((alt, index) => (
               <li key={alt}>
-                <Image
-                  src={`/catalog/pages/page-${String(index + 1).padStart(2, "0")}.webp`}
-                  alt={alt}
-                  width={1400}
-                  height={1982}
+                {/*
+                  Plain <img>, not next/image: the optimizer re-compresses to quality 75,
+                  which blurs the catalog's small text. These files are already sized
+                  WebP (1200 px for phones, 2400 px for sharp laptop/retina screens).
+                */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={`${pageSrc(index)}-1200.webp`}
+                  srcSet={`${pageSrc(index)}-1200.webp 1200w, ${pageSrc(index)}-2400.webp 2400w`}
                   sizes="(min-width: 800px) 768px, 100vw"
-                  priority={index === 0}
+                  alt={alt}
+                  width={2400}
+                  height={3397}
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchPriority={index === 0 ? "high" : "auto"}
+                  decoding="async"
                   className="h-auto w-full rounded-lg bg-white shadow-lg shadow-black/40"
                 />
               </li>
