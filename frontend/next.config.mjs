@@ -38,10 +38,9 @@ const nextConfig = {
         permanent: true,
       },
       { source: "/why-us", destination: "/about", permanent: true },
-      // Short link printed on business cards (QR code). Temporary on purpose, so the
-      // PDF behind it can be replaced by a newer edition without changing the link.
-      { source: "/catalog", destination: "/catalog/jayma-motors-catalog.pdf", permanent: false },
-      { source: "/catalogue", destination: "/catalog/jayma-motors-catalog.pdf", permanent: false },
+      // jaymamotors.com/catalog (QR code on business cards) is now a page showing the
+      // catalog as images, because phones often can't display the PDF. Other spelling:
+      { source: "/catalogue", destination: "/catalog", permanent: false },
       // Temporary: points to /products (Shell Helix category) once that page exists.
       { source: "/shell-helix", destination: "/#shell-helix", permanent: false },
       // Temporary until these pages are built (booking = B3); remove each line when its page exists.

@@ -10,6 +10,7 @@ const PAGES = [
   { path: "/reviews", changeFrequency: "weekly", priority: 0.7 },
   { path: "/gallery", changeFrequency: "monthly", priority: 0.6 },
   { path: "/blog", changeFrequency: "weekly", priority: 0.6 },
+  { path: "/catalog", changeFrequency: "yearly", priority: 0.5 },
   { path: "/terms", changeFrequency: "yearly", priority: 0.2 },
   { path: "/privacy", changeFrequency: "yearly", priority: 0.2 },
 ];
