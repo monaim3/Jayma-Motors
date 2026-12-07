@@ -320,7 +320,7 @@ export const BLOG_POSTS = [
     date: "2026-09-18",
     readMins: 4,
     image: { src: "/images/gallery/g51.webp", alt: "Jayma Motors team working under the bonnet" },
-    service: "diagnosis-repair",
+    service: "car-ac-service",
     takeaways: [
       "Low refrigerant almost always means a leak — refilling without fixing it is temporary.",
       "A dirty cabin filter and a dusty condenser are common, cheap fixes.",
