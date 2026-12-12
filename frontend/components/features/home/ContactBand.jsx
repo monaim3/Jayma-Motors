@@ -4,11 +4,10 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { getSite } from "@/lib/api/content";
 import { SITE } from "@/lib/constants";
-import { WorkshopMap3D } from "./WorkshopMap3D";
+import { WorkshopMapEmbed } from "./WorkshopMapEmbed";
 
 // Exact coordinates of the owner-marked plot (SITE.geo) rather than a name search.
 const LAT_LNG = `${SITE.geo.lat},${SITE.geo.lng}`;
-const MAP_EMBED = `https://maps.google.com/maps?q=${LAT_LNG}&z=17&output=embed`;
 const DIRECTIONS = `https://www.google.com/maps/dir/?api=1&destination=${LAT_LNG}`;
 
 /** Emergency and Pick & Drop targets come from the "quick buttons" settings (D8). */
@@ -47,7 +46,7 @@ export async function ContactBand() {
           />
 
           {/* Call to action */}
-          <div className="relative isolate overflow-hidden p-8 sm:p-10 lg:p-12">
+          <div className="relative isolate overflow-hidden p-8 sm:p-10 lg:p-9 2xl:p-12">
             <div
               aria-hidden="true"
               className="absolute -top-32 -left-32 -z-10 size-96 rounded-full bg-brand-600/30 blur-[100px]"
@@ -63,16 +62,16 @@ export async function ContactBand() {
             </p>
             <h2
               id="contact-band-heading"
-              className="mt-5 font-display text-4xl leading-[1.05] font-medium text-white sm:text-5xl"
+              className="mt-4 font-display text-4xl leading-[1.05] font-medium text-white sm:text-5xl"
             >
               Book your service <span className="text-brand-500">today</span>
             </h2>
-            <p className="mt-4 max-w-md text-zinc-400">
+            <p className="mt-3 max-w-md text-zinc-400">
               Tell us what your car needs — we&apos;ll give you a slot, a clear quote and your car back on time.
             </p>
 
             {/* Big call number */}
-            <a href={site.phoneHref} className="group mt-8 flex items-center gap-4">
+            <a href={site.phoneHref} className="group mt-7 flex items-center gap-4 lg:mt-6">
               <span className="relative flex size-14 shrink-0 items-center justify-center">
                 <span
                   aria-hidden="true"
@@ -98,7 +97,7 @@ export async function ContactBand() {
               </p>
             )}
 
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-7 flex flex-wrap gap-3 lg:mt-6">
               <Button href="#appointment" size="lg" className="shadow-lg shadow-brand-900/50">
                 <CalendarCheck aria-hidden="true" />
                 Book Appointment
@@ -115,20 +114,20 @@ export async function ContactBand() {
               </Button>
             </div>
 
-            <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 2xl:grid-cols-2">
+            <ul className="mt-7 grid gap-3 sm:grid-cols-2 lg:mt-6">
               {quickActions(site).map(({ href, external, icon: Icon, title, text }) => (
                 <li key={title}>
                   <a
                     href={href}
                     {...(external && { target: "_blank", rel: "noopener noreferrer" })}
-                    className="group flex h-full items-center gap-3 rounded-card border border-white/10 bg-surface p-4 transition duration-300 hover:-translate-y-0.5 hover:border-brand-500/50 hover:bg-brand-600/10"
+                    className="group flex h-full items-center gap-3 rounded-card border border-white/10 bg-surface p-4 transition duration-300 hover:-translate-y-0.5 hover:border-brand-500/50 hover:bg-brand-600/10 lg:p-3"
                   >
                     <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-600/15 text-brand-500 ring-1 ring-brand-500/30 transition-colors group-hover:bg-brand-600 group-hover:text-white">
                       <Icon className="size-5" aria-hidden="true" />
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block font-bold text-white">{title}</span>
-                      <span className="block text-sm text-zinc-400">{text}</span>
+                      <span className="block text-sm text-zinc-400 lg:text-xs">{text}</span>
                     </span>
                     <ArrowUpRight
                       className="size-4 shrink-0 text-zinc-500 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand-500"
@@ -140,21 +139,24 @@ export async function ContactBand() {
             </ul>
           </div>
 
-          {/* 3D map; the info card floats on it from sm up and sits below it on phones. */}
-          <div className="relative flex flex-col border-t border-white/10 sm:min-h-[460px] lg:min-h-[560px] lg:border-t-0 lg:border-l">
-            <WorkshopMap3D fallbackSrc={MAP_EMBED} className="h-[340px] w-full sm:absolute sm:inset-0 sm:h-full" />
+          {/* Satellite map; the info card floats on it from sm up and sits below it on phones. */}
+          <div className="relative flex flex-col border-t border-white/10 sm:min-h-[420px] lg:min-h-[440px] lg:border-t-0 lg:border-l">
+            <WorkshopMapEmbed className="h-[340px] w-full sm:absolute sm:inset-0 sm:h-full" />
 
-            <div className="relative m-4 rounded-card border border-white/10 bg-ink-950/85 p-5 shadow-2xl shadow-black/60 backdrop-blur-md sm:absolute sm:bottom-6 sm:left-6 sm:m-0 sm:w-[22rem]">
-              <div className="flex gap-3">
-                <MapPin className="mt-0.5 size-5 shrink-0 text-brand-500" aria-hidden="true" />
+            {/* Compact from sm up so it covers less of the map (the workshop sits just below the pin). */}
+            <div className="relative m-4 rounded-card border border-white/10 bg-ink-950/85 p-5 shadow-2xl shadow-black/60 backdrop-blur-md sm:absolute sm:bottom-4 sm:left-4 sm:m-0 sm:w-[16.5rem] sm:p-3.5">
+              <div className="flex gap-3 sm:gap-2.5">
+                <MapPin className="mt-0.5 size-5 shrink-0 text-brand-500 sm:size-4" aria-hidden="true" />
                 <div>
-                  <p className="font-bold text-white">Visit the workshop</p>
-                  <address className="mt-1 text-sm text-zinc-400 not-italic">{site.address}</address>
+                  <p className="font-bold text-white sm:text-sm">Visit the workshop</p>
+                  <address className="mt-1 text-sm text-zinc-400 not-italic sm:mt-0.5 sm:text-xs">
+                    {site.address}
+                  </address>
                 </div>
               </div>
-              <div className="mt-4 flex gap-3 border-t border-white/10 pt-4">
-                <Clock className="mt-0.5 size-5 shrink-0 text-brand-500" aria-hidden="true" />
-                <dl className="grid flex-1 gap-1 text-sm">
+              <div className="mt-4 flex gap-3 border-t border-white/10 pt-4 sm:mt-2.5 sm:gap-2.5 sm:pt-2.5">
+                <Clock className="mt-0.5 size-5 shrink-0 text-brand-500 sm:size-4" aria-hidden="true" />
+                <dl className="grid flex-1 gap-1 text-sm sm:text-xs">
                   {site.openingHours.map((row) => (
                     <div key={row.days} className="flex justify-between gap-3">
                       <dt className="text-zinc-400">{row.days}</dt>
@@ -163,7 +165,12 @@ export async function ContactBand() {
                   ))}
                 </dl>
               </div>
-              <Button href={DIRECTIONS} target="_blank" rel="noopener noreferrer" className="mt-4 w-full">
+              <Button
+                href={DIRECTIONS}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 w-full sm:mt-3 sm:h-9 sm:px-3 sm:text-sm"
+              >
                 <Navigation aria-hidden="true" />
                 Get directions
               </Button>

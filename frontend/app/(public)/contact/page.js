@@ -3,7 +3,7 @@ import { FacebookIcon } from "@/components/brand/FacebookIcon";
 import { WhatsAppIcon } from "@/components/brand/WhatsAppIcon";
 import { ContactForm } from "@/components/features/contact/ContactForm";
 import { FaqSection } from "@/components/features/home/FaqSection";
-import { WorkshopMap3D } from "@/components/features/home/WorkshopMap3D";
+import { WorkshopMapEmbed } from "@/components/features/home/WorkshopMapEmbed";
 import { PageHero } from "@/components/layout/PageHero";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -21,7 +21,6 @@ export async function generateMetadata() {
 }
 
 const LAT_LNG = `${SITE.geo.lat},${SITE.geo.lng}`;
-const MAP_EMBED = `https://maps.google.com/maps?q=${LAT_LNG}&z=17&output=embed`;
 const DIRECTIONS = `https://www.google.com/maps/dir/?api=1&destination=${LAT_LNG}`;
 
 /** WhatsApp, email and Facebook cards (Facebook only when a link is set in Settings). */
@@ -191,7 +190,7 @@ export default async function ContactPage() {
             </div>
 
             <div className="relative min-h-[380px] border-t border-white/10 lg:min-h-[520px] lg:border-t-0 lg:border-l">
-              <WorkshopMap3D fallbackSrc={MAP_EMBED} className="absolute inset-0 size-full" />
+              <WorkshopMapEmbed className="absolute inset-0 size-full" />
             </div>
           </div>
         </Container>

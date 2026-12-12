@@ -93,8 +93,8 @@ const SECTIONS = [
       <>
         <p>
           We use only essential cookies — for example to keep you logged in to your account and to protect forms. We do
-          not use advertising cookies. The map on our site is provided by third parties (Esri, MapTiler and
-          OpenStreetMap), which may receive your IP address when it loads.
+          not use advertising cookies. The map on our site is provided by Google Maps, which may receive your IP address
+          and set its own cookies when it loads.
         </p>
       </>
     ),
