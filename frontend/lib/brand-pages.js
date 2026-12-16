@@ -59,8 +59,13 @@ export const BRAND_PAGES = [
         service: "car-ac-service",
       },
       {
+        title: "Engine oil change",
+        text: "Genuine Shell or Petronas oil in the grade your Toyota needs, with a new oil filter every time.",
+        service: "engine-oil-change",
+      },
+      {
         title: "Engine, brakes & suspension",
-        text: "Oil service, brake pads and discs, and suspension noise.",
+        text: "Engine tune-ups, brake pads and discs, and suspension noise.",
         service: "engine-brake-servicing",
       },
       {
@@ -117,9 +122,9 @@ export const BRAND_PAGES = [
         service: "computerized-diagnosis",
       },
       {
-        title: "Scheduled service",
-        text: "Engine oil, filters and fluid checks, done to the maker's service schedule.",
-        service: "routine-maintenance",
+        title: "Oil change & scheduled service",
+        text: "Genuine Shell or Petronas engine oil in the grade your engine needs, new filters and fluid checks, done to the maker's service schedule.",
+        service: "engine-oil-change",
       },
       {
         title: "Automatic transmission fluid",
@@ -185,9 +190,9 @@ export const BRAND_PAGES = [
         service: "computerized-diagnosis",
       },
       {
-        title: "Scheduled service",
-        text: "Engine oil, filters and fluid checks, done to the maker's service schedule.",
-        service: "routine-maintenance",
+        title: "Oil change & scheduled service",
+        text: "Genuine Shell or Petronas engine oil in the grade your engine needs, new filters and fluid checks, done to the maker's service schedule.",
+        service: "engine-oil-change",
       },
       {
         title: "Automatic transmission fluid",
