@@ -2,6 +2,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
 import { Container } from "@/components/ui/Container";
+import { BRAND_PAGES } from "@/lib/brand-pages";
 import { FOOTER_LINKS, PUBLIC_NAV } from "@/lib/constants";
 import { FALLBACK_SITE } from "@/lib/site";
 
@@ -38,6 +39,16 @@ export function PublicFooter({ site = FALLBACK_SITE }) {
               <li key={item.href}>
                 <Link href={item.href} className="hover:text-white">
                   {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <h2 className="mt-8 mb-4 text-sm font-semibold tracking-wide text-white uppercase">Brands we service</h2>
+          <ul className="space-y-2 text-sm">
+            {BRAND_PAGES.map((brand) => (
+              <li key={brand.slug}>
+                <Link href={`/brands/${brand.slug}`} className="hover:text-white">
+                  {brand.name} service
                 </Link>
               </li>
             ))}

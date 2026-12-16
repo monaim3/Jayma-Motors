@@ -41,6 +41,8 @@ const nextConfig = {
       // jaymamotors.com/catalog (QR code on business cards) is now a page showing the
       // catalog as images, because phones often can't display the PDF. Other spelling:
       { source: "/catalogue", destination: "/catalog", permanent: false },
+      // Brand pages live at /brands/<slug>; there is no brands index page.
+      { source: "/brands", destination: "/services", permanent: false },
       // Temporary: points to /products (Shell Helix category) once that page exists.
       { source: "/shell-helix", destination: "/#shell-helix", permanent: false },
       // Temporary until these pages are built (booking = B3); remove each line when its page exists.

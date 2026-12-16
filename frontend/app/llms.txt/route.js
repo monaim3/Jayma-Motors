@@ -1,5 +1,6 @@
 import { getServices, getSite } from "@/lib/api/content";
 import { BLOG_POSTS } from "@/lib/blog-posts";
+import { BRAND_PAGES } from "@/lib/brand-pages";
 import { SITE } from "@/lib/constants";
 
 /**
@@ -32,6 +33,13 @@ export async function GET() {
     "## Services",
     "",
     ...services.map((service) => `- [${service.name}](${SITE.url}/services/${service.slug}): ${service.text}`),
+    "",
+    "## Car brands",
+    "",
+    ...BRAND_PAGES.map(
+      (brand) =>
+        `- [${brand.name} service & repair](${SITE.url}/brands/${brand.slug}): ${brand.models.flatMap((group) => group.items).join(", ")}`,
+    ),
     "",
     "## Pages",
     "",

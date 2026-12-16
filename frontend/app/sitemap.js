@@ -1,5 +1,6 @@
 import { getServices } from "@/lib/api/content";
 import { BLOG_POSTS } from "@/lib/blog-posts";
+import { BRAND_PAGES } from "@/lib/brand-pages";
 import { SITE } from "@/lib/constants";
 
 const PAGES = [
@@ -28,6 +29,11 @@ export default async function sitemap() {
       url: `${SITE.url}/services/${service.slug}`,
       changeFrequency: "monthly",
       priority: 0.9,
+    })),
+    ...BRAND_PAGES.map((brand) => ({
+      url: `${SITE.url}/brands/${brand.slug}`,
+      changeFrequency: "monthly",
+      priority: 0.8,
     })),
     ...BLOG_POSTS.map((post) => ({
       url: `${SITE.url}/blog/${post.slug}`,
