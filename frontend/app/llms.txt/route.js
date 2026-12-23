@@ -1,6 +1,7 @@
 import { getServices, getSite } from "@/lib/api/content";
 import { BLOG_POSTS } from "@/lib/blog-posts";
 import { BRAND_PAGES } from "@/lib/brand-pages";
+import { companyFacts } from "@/lib/company-facts";
 import { SITE } from "@/lib/constants";
 
 /**
@@ -19,6 +20,10 @@ export async function GET() {
     "",
     `${site.name} (জায়মা মোটরস) is a multi-brand car service and repair workshop in Vatara, Dhaka, Bangladesh, open since ${SITE.since}. It is an authorized Shell Helix lubricants dealer.`,
     "",
+    "## Company facts",
+    "",
+    ...companyFacts(site, services).map((fact) => `- ${fact.label}: ${fact.value}`),
+    "",
     "## Contact",
     "",
     `- Address: ${site.address}`,
@@ -29,6 +34,12 @@ export async function GET() {
     `- Map: ${site.mapsUrl}`,
     `- Google reviews: ${SITE.googleReviewsUrl}`,
     `- Book a service: ${SITE.url}/#appointment`,
+    "",
+    "## Official profiles",
+    "",
+    ...[...new Set([...Object.values(site.social ?? {}), ...SITE.officialProfiles])]
+      .filter(Boolean)
+      .map((url) => `- ${url}`),
     "",
     "## Services",
     "",

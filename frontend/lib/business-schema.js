@@ -40,7 +40,9 @@ function openingHours(rows) {
  */
 export function businessJsonLd(site, services = []) {
   const hours = openingHours(site.openingHours);
-  const sameAs = [...Object.values(site.social ?? {}), SITE.googlePlaceUrl].filter(Boolean);
+  const sameAs = [
+    ...new Set([...Object.values(site.social ?? {}), ...SITE.officialProfiles, SITE.googlePlaceUrl].filter(Boolean)),
+  ];
 
   return [
     {

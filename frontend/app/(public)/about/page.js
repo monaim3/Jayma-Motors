@@ -6,7 +6,8 @@ import { VideoShowcaseSection } from "@/components/features/home/VideoShowcaseSe
 import { PageHero } from "@/components/layout/PageHero";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { getPage } from "@/lib/api/content";
+import { getPage, getServices, getSite } from "@/lib/api/content";
+import { companyFacts } from "@/lib/company-facts";
 import { SITE } from "@/lib/constants";
 
 export const metadata = {
@@ -53,7 +54,7 @@ const WORKSHOP_PHOTOS = [
  */
 export default async function AboutPage() {
   // The story text is editable in the admin panel; the built-in copy shows if the API is down.
-  const about = await getPage("about");
+  const [about, site, services] = await Promise.all([getPage("about"), getSite(), getServices()]);
 
   return (
     <>
@@ -143,6 +144,29 @@ export default async function AboutPage() {
       </section>
 
       <StatsBand />
+
+      {/* Company facts: same list as /llms.txt */}
+      <section aria-labelledby="facts-heading">
+        <Container className="py-10 2xl:py-15">
+          <div className="max-w-2xl">
+            <p className="text-sm font-semibold tracking-widest text-brand-500 uppercase">At a glance</p>
+            <h2
+              id="facts-heading"
+              className="mt-2 font-display text-4xl leading-[1.1] font-medium text-white sm:text-5xl"
+            >
+              Company <span className="text-brand-500">facts</span>
+            </h2>
+          </div>
+          <dl className="mt-10 divide-y divide-white/10 rounded-card border border-white/10 bg-white/[0.03] px-6 backdrop-blur-sm">
+            {companyFacts(site, services).map((fact) => (
+              <div key={fact.label} className="grid gap-1 py-4 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-6">
+                <dt className="text-sm font-semibold text-zinc-400">{fact.label}</dt>
+                <dd className="leading-relaxed text-white">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </Container>
+      </section>
 
       {/* Values */}
       <section aria-labelledby="values-heading">

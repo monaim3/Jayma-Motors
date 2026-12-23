@@ -28,6 +28,12 @@ export const SITE = {
   social: {
     facebook: "https://www.facebook.com/jaymamotors",
   },
+  // Other official profiles, for structured data and /llms.txt (not shown as icons).
+  officialProfiles: [
+    "https://www.linkedin.com/company/jayma-motors",
+    "https://www.youtube.com/@jaymamotors",
+    "https://www.tiktok.com/@jaymamotors",
+  ],
   // Google Business listing (place ID ChIJEbiRprPHVTcRY_mnWjW2_BA).
   googleReviewsUrl: "https://search.google.com/local/reviews?placeid=ChIJEbiRprPHVTcRY_mnWjW2_BA",
   googleWriteReviewUrl: "https://search.google.com/local/writereview?placeid=ChIJEbiRprPHVTcRY_mnWjW2_BA",

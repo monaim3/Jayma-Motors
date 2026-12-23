@@ -69,16 +69,13 @@ export const VEHICLE_BRANDS = [
   "Other",
 ];
 
-/**
- * Numbers band. `placeholder: true` values are estimates to be confirmed by
- * the owner before launch (Step 10 checklist).
- */
+/** Numbers band. Confirmed by the owner (2026-12); keep in step with lib/company-facts.js. */
 export const HOME_STATS = [
   // Since 2008. Fixed number (reading the clock breaks static prerendering); bump yearly.
   { value: 18, suffix: "+", label: "Years in service" },
-  { value: 50, unit: "K", suffix: "+", label: "Cars serviced" },
+  { value: 80, unit: "K", suffix: "+", label: "Cars serviced" },
   { value: 20, suffix: "+", label: "Car brands" },
-  { value: 60, suffix: "+", label: "Expert technicians" },
+  { value: 80, suffix: "+", label: "Expert technicians" },
 ];
 
 /** "Why choose Jayma" points (owner to confirm wording before launch). */
