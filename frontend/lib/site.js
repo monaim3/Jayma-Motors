@@ -79,7 +79,7 @@ export function serviceFromApi(item) {
     text: item.short_description ?? "",
     duration: item.duration,
     isBookable: item.is_bookable ?? true,
-    photo: item.image ? { src: item.image.url, alt: item.image.alt } : null,
+    photo: item.image ? { src: item.image.url, alt: item.image.alt || item.name } : null,
     headline: item.headline ?? item.name,
     descriptionHtml: item.description ?? "",
     included: item.included ?? [],

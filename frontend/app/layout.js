@@ -34,7 +34,7 @@ export const metadata = {
     default: `${SITE.name} — Car Service & Repair in Dhaka`,
     template: `%s | ${SITE.name}`,
   },
-  description: SITE.description,
+  description: SITE.metaDescription,
   openGraph: {
     siteName: SITE.name,
     locale: "en_BD",

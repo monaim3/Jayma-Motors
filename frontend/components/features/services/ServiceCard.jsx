@@ -22,7 +22,7 @@ export function ServiceCard({ service, priority = false, headingLevel = "h2" }) 
       <div aria-hidden="true" className="relative isolate aspect-square overflow-hidden @container">
         <Image
           src={service.photo?.src ?? `/images/services/${service.slug}.jpg`}
-          alt=""
+          alt={service.photo?.alt ?? service.name}
           fill
           priority={priority}
           sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"

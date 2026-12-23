@@ -7,6 +7,9 @@ export const SITE = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   description:
     "Multi-brand car service and repair workshop in Vatara, Dhaka since 2008. Computerized diagnosis, engine & brake service, denting, painting and authorized Shell Helix lubricants.",
+  // Search-result snippet: keep under 160 characters (Google and Bing cut longer ones).
+  metaDescription:
+    "Multi-brand car service and repair workshop in Vatara, Dhaka since 2008. Diagnosis, engine, brakes, denting, painting and genuine Shell Helix oils.",
   tagline: "Your Car's Care, Our Commitment",
   taglineBn: "আপনার গাড়ির যত্ন, আমাদের অঙ্গীকার — জায়মা মোটরস, যেখানে বিশ্বস্ততা মেলে দক্ষতায়!",
   since: 2008,

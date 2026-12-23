@@ -180,7 +180,7 @@ export function ServicesSection({ services: items }) {
                   >
                     <Image
                       src={service.photo.src}
-                      alt=""
+                      alt={service.photo.alt}
                       fill
                       sizes="(min-width: 1024px) 30vw, (min-width: 640px) 48vw, 82vw"
                       style={{ objectPosition: servicePoster(service).focus }}

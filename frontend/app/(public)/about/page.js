@@ -12,7 +12,7 @@ import { SITE } from "@/lib/constants";
 
 export const metadata = {
   title: "About Us",
-  description: `Jayma Motors has cared for cars in Vatara, Dhaka since ${SITE.since} — a 60,000 sq ft multi-brand workshop with certified technicians, a paint booth and genuine Shell Helix oils.`,
+  description: `Jayma Motors has cared for cars in Vatara, Dhaka since ${SITE.since}: a 60,000 sq ft multi-brand workshop with 80+ technicians, paint booths and genuine Shell oils.`,
   alternates: { canonical: "/about" },
 };
 

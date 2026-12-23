@@ -147,7 +147,7 @@ export function HeroCar3D({ getProgress, getFreeArea, onProgress, fallbackProgre
               {/* Plain <img> inside an art-directed <picture>; the files are already optimised WebP. */}
               <img
                 src="/images/hero/hero-poster-mobile.webp"
-                alt=""
+                alt="Car wheels, seats and other parts floating before the 3D car is built"
                 fetchPriority="high"
                 decoding="async"
                 className="size-full object-cover"
